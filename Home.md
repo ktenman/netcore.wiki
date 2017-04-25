@@ -32,41 +32,51 @@ Nüüd saab käsklusega `dotnet watch run` projekti tööle jätta ning ei pea s
 (näitame kontrolleri muutmist ja kuidas see aadressireal muutub)
 
 Muudame ValuesController.cs failis ridasid:
+```
 // GET api/values/5
 [HttpGet("{id:int}")]
 public string Get (int id)
 {
    return $"value {id}";
 }
+```
 
 Lisame faili lõpu:
+```
 public class Values
 {
    public int Id {get; set;}
    public string Text{get; set;}
 }
+```
 
-Muudame //GET api/values:
+Muudame:
+```
+//GET api/values
 public IEnumerable<Value> Get()
 {
    return new Value[]{new Value{Id = 1, Text = "value1"}, new Value{Id = 2, Text = "value2"}};
 }
-
-Muudame: 
+```
+Muudame:
+```
 //GET api/values/5
 [HttpGet("{id:int}")]
 public Value Get (int id)
 {
    return new Value {Id = id, Text = "value"};
 }
+```
 
 Muudame: 
+```
 //POST api/values
 [HttpPost]
 public IActionResult POST([FromBody]Value value)
 {
    return CreatedAtAction("Get", new {id = value.Id}, value);
 }
+```
 Lisame faili netcore.csproj järgmised read:
 
 ```
@@ -76,6 +86,7 @@ Lisame faili netcore.csproj järgmised read:
 ```
 
 Muudame Startup.cs failis:
+```
 // This method gets called by the runtime. Use this method to add services to the container.
         public void ConfigureServices(IServiceCollection services)
         {
@@ -83,7 +94,11 @@ Muudame Startup.cs failis:
             services.AddMvc()
                 .AddXmlDataContractSerializerFormatters();
         }
+```
+
 Muudame:
+```
 POST api/values
 [HttpPost]
 [Produces("application/json", Type = typeof(Value))]
+```
