@@ -67,3 +67,23 @@ public IActionResult POST([FromBody]Value value)
 {
    return CreatedAtAction("Get", new {id = value.Id}, value);
 }
+Lisame faili netcore.csproj järgmised read:
+
+```
+<ItemGroup>
+   <PackageReference Include="Microsoft.AspNetCore.Mvc.Formatters.Xml" Version="1.1.1" />
+</ItemGroup>
+```
+
+Muudame Startup.cs failis:
+// This method gets called by the runtime. Use this method to add services to the container.
+        public void ConfigureServices(IServiceCollection services)
+        {
+            // Add framework services.
+            services.AddMvc()
+                .AddXmlDataContractSerializerFormatters();
+        }
+Muudame:
+POST api/values
+[HttpPost]
+[Produces("application/json", Type = typeof(Value))]
