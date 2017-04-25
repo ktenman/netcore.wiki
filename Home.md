@@ -27,4 +27,43 @@ Lisame faili netcore.csproj järgmised read:
  <DotNetCliToolReference Include="Microsoft.DotNet.Watcher.Tools" Version="1.0.0" />
 </ItemGroup> 
 ```
-Nüüd saab käsklusega `dotnet watch run` projekti tööle jätta ning ei pea seda kogu aeg uuesti käivitama. 
+Nüüd saab käsklusega `dotnet watch run` projekti tööle jätta ning ei pea seda kogu aeg uuesti käivitama.
+
+(näitame kontrolleri muutmist ja kuidas see aadressireal muutub)
+
+Muudame ValuesController.cs failis ridasid:
+// GET api/values/5
+[HttpGet("{id:int}")]
+public string Get (int id)
+{
+   return $"value {id}";
+}
+
+Lisame faili lõpu:
+public class Values
+{
+   public int Id {get; set;}
+   public string Text{get; set;}
+}
+
+Muudame //GET api/values:
+public IEnumerable<Value> Get()
+{
+   return new Value[]{new Value{Id = 1, Text = "value1"}, new Value{Id = 2, Text = "value2"}};
+}
+
+Muudame: 
+//GET api/values/5
+[HttpGet("{id:int}")]
+public Value Get (int id)
+{
+   return new Value {Id = id, Text = "value"};
+}
+
+Muudame: 
+//POST api/values
+[HttpPost]
+public IActionResult POST([FromBody]Value value)
+{
+   return CreatedAtAction("Get", new {id = value.Id}, value);
+}
