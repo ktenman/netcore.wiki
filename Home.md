@@ -6,9 +6,9 @@ installi .net core SDK
 Ava powershell ja mine kausta, kuhu tahad projekti paigutada. 
 
 Kirjuta käsklus, mis loob uue .net core webapi:
-```
+`
 dotnet new webapi
-```
+`
 Järgmiseks kirjutame käskluse, mis installib vajalikud sõltuvused: 
 ```dotnet restore```
 
