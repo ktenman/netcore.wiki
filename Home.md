@@ -19,3 +19,12 @@ Ning käivitame projekti käsklusega:
 dotnet run
 ```
 
+Avame kogu projekti tekstiredaktoriga (atom, visual code vms).
+Lisame faili netcore.csproj järgmised read:
+
+```
+<ItemGroup>
+ <DotNetCliToolReference Include="Microsoft.DotNet.Watcher.Tools" Version="1.0.0" />
+</ItemGroup> 
+```
+Nüüd saab käsklusega `dotnet watch run` projekti tööle jätta ning ei pea seda kogu aeg uuesti käivitama. 
